@@ -14,7 +14,8 @@ import streamlit as st
 
 import datos as dt
 
-st.set_page_config(page_title="Vigilancia respiratoria · Oaxaca", page_icon="🫁", layout="wide")
+st.set_page_config(page_title="Vigilancia respiratoria · Oaxaca", page_icon="🫁", layout="wide",
+                   initial_sidebar_state="expanded")
 
 # --- Paleta (definida en DESIGN.md de Stitch) ------------------------------
 NAVY, VERDE = "#03294a", "#7bb881"
@@ -30,9 +31,13 @@ PAGINAS = ["Resumen general", "Tendencia y temporada", "Perfil de pacientes",
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"],
-[data-testid="stStatusWidget"], .stDeployButton, [data-testid="stAppDeployButton"] {visibility: hidden; display: none;}
-header[data-testid="stHeader"] {background: transparent; height: 0;}
+/* Ocultar marcas de Streamlit SIN tocar el botón que reabre la barra lateral */
+#MainMenu, footer, [data-testid="stMainMenu"], [data-testid="stAppDeployButton"],
+[data-testid="stDecoration"], [data-testid="stStatusWidget"], .stDeployButton {visibility: hidden; display: none;}
+header[data-testid="stHeader"] {background: transparent;}
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {
+  visibility: visible !important; display: flex !important; z-index: 999999;}
+[data-testid="stExpandSidebarButton"] *, [data-testid="stSidebarCollapsedControl"] * {color: #03294a !important;}
 html, body, .stApp, [class*="css"] {font-family: 'Inter', sans-serif;}
 .stApp {background: #f4f6f8;}
 .block-container {padding-top: 1.2rem; max-width: 1400px;}
